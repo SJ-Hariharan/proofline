@@ -87,14 +87,30 @@
                 maxlength="240"
                 hidden
               />
+              <div id="rationale-field" hidden>
+                <label for="rationale">Why launch below target?</label>
+                <textarea
+                  id="rationale"
+                  rows="2"
+                  maxlength="800"
+                  placeholder="What evidence outweighs the shortfall?"
+                  spellcheck="false"
+                  autocomplete="off"
+                ></textarea>
+              </div>
               <label for="reason">What would change your mind?</label>
               <textarea
                 id="reason"
                 rows="3"
                 maxlength="1200"
+                spellcheck="false"
+                autocomplete="off"
                 placeholder="If fewer than 3 of the next 10 teams pay, I’ll revisit the price."
               ></textarea>
-              <small id="recheck" role="status"></small>
+              <label id="recheck" hidden>
+                <input id="rechecked" type="checkbox" />
+                I checked this decision against the updated evidence.
+              </label>
               <button id="save" class="dark" disabled>
                 Preview decision brief <span aria-hidden="true">→</span>
               </button>
@@ -132,6 +148,8 @@
           <input
             id="question"
             maxlength="220"
+            spellcheck="false"
+            autocomplete="off"
             placeholder="Will teams pay $49/mo for our review tool?"
           />
         </div>
@@ -199,7 +217,8 @@
         Review every flagged speaker. Mark outside purchases as Other spend.
         Only payments you confirm for this offer count toward the target. You
         can correct any other label, then choose an action and say what would
-        reverse it.
+        reverse it. If you launch below target, record why. After editing the
+        evidence, check that your decision still holds.
       </p>
       <h3>Know the limits</h3>
       <p>

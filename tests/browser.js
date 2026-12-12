@@ -42,6 +42,7 @@ async function exercise(engine) {
     await page.goto(target);
     await shot("home");
     assert.equal(await l("article").count(), 3);
+    assert.match(await l(".context").innerText(), /competing product/);
     const audit = async (name) => {
       if (engine !== chromium || process.env.LIVE) return;
       if (!(await page.evaluate(() => !!window.axe)))
@@ -121,12 +122,40 @@ async function exercise(engine) {
       });
     }
     await l("#report [data-close]").click();
+    await l("#choice").selectOption({ label: "Proceed with launch" });
+    assert.ok(await l("#rationale").isVisible());
+    assert.ok(await l("#save").isDisabled());
+    await l("#rationale").fill("   ");
+    assert.ok(await l("#save").isDisabled());
+    await l("#rationale").fill(
+      "A reversible launch for <two> design partners.",
+    );
+    assert.ok(await l("#save").isEnabled());
+    await audit("launch against target");
+    await l("#save").click();
+    assert.equal(await l("#printed two").count(), 0);
+    assert.match(await l("#printed").innerText(), /for <two> design partners/);
+    assert.match(await download(), /Why launch below target — A reversible/);
+    await l("#report [data-close]").click();
+    await l("#choice").selectOption({ label: "Test with a paid pilot" });
+    assert.ok(await l("#rationale").isHidden());
+    assert.ok(await l("#save").isEnabled());
     await l('[data-action="all"]').click();
     assert.equal(await l("article").count(), 12);
     await l("article select").first().selectOption("2");
     assert.match(await l("#feedback").innerText(), /Interest/);
+    assert.ok(await l("#save").isDisabled());
+    assert.ok(await l("#rechecked").isVisible());
+    await l("#rechecked").check();
+    assert.ok(await l("#save").isEnabled());
+    await l("#save").click();
+    assert.doesNotMatch(await download(), /A reversible/);
+    await l("#report [data-close]").click();
     await l("#filter").selectOption("changes");
     assert.equal(await l("article").count(), 2);
+    await l("#feedback button").click();
+    assert.ok(await l("#save").isDisabled());
+    assert.equal(await l("#rechecked").isChecked(), false);
     await l("#create").click();
     await l("#question").fill("Will teams pay $49/mo?");
     await l("#target").fill("1");
@@ -145,6 +174,10 @@ async function exercise(engine) {
     );
     await l("#run").click();
     assert.match(await l(".warning").first().innerText(), /amount/);
+    assert.equal(await l("#printed").innerText(), "");
+    assert.equal(await l(".context").count(), 0);
+    assert.equal(await l("#rationale").inputValue(), "");
+    assert.ok(await l("#rechecked").isHidden());
     await l("#filter").selectOption("all");
     assert.equal(await l("article img").count(), 0);
     assert.equal(await l("article").count(), 2);

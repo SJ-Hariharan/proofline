@@ -47,6 +47,9 @@ D08: We won't buy this at $29.`,
     ["AC", "MD"],
   ];
   const results = [];
+  // This local comparison counts final differences from the starting form.
+  // It records neither keystrokes nor the path taken to reach a decision.
+  const changes = {};
   let seq, start, rows, assisted, batch;
   el("sequence").selectedIndex = Math.floor(Math.random() * 4);
   function enter() {
@@ -131,6 +134,14 @@ D08: We won't buy this at $29.`,
     const conflicts = entries
       .filter((r) => r.querySelector(".conflict").checked)
       .map((r) => r.dataset.id);
+    changes[assisted ? "Assisted" : "Manual"] = rows.reduce(
+      (n, row, i) =>
+        n +
+        Number(chosen[i] !== row.k) +
+        Number(conflicts.includes(row.name) !== row.mixed) +
+        Number(!!entries[i].querySelector(".check:checked")),
+      0,
+    );
     const { key, conflict } = batches[batch];
     const correct = chosen.filter((k, i) => k === key[i]).length;
     const wrongPayments = chosen.filter(
@@ -156,6 +167,16 @@ D08: We won't buy this at $29.`,
       a = results.find((r) => r.mode === "Assisted");
     const diff = m.milliseconds - a.milliseconds;
     const pct = Math.abs((100 * diff) / Math.max(1, m.milliseconds)).toFixed(1);
+    const perfect = results.every((r) => r.correct === 12 && r.conflictCorrect);
+    const tradeoff =
+      a.wrongPayments > m.wrongPayments ||
+      (m.conflictCorrect && !a.conflictCorrect) ||
+      a.correct < m.correct;
+    const verdict = perfect
+      ? "Both rounds matched the answer key, including payments and contradictions."
+      : tradeoff
+        ? "The assisted review made more errors on at least one measure. Check what went wrong before drawing conclusions about speed."
+        : "At least one result missed evidence. Compare the errors before interpreting the timing.";
     el("results").innerHTML =
       "<h2>" +
       Math.abs(diff / 1000).toFixed(1) +
@@ -163,7 +184,9 @@ D08: We won't buy this at $29.`,
       (diff >= 0 ? "saved" : "longer") +
       " with assistance (" +
       pct +
-      "%)</h2>" +
+      "%)</h2><p><b>" +
+      verdict +
+      "</b></p>" +
       "<table><thead><tr><th>Round</th><th>Time</th><th>Labels right</th><th>Payment errors</th><th>Conflict right</th></tr></thead><tbody>" +
       results
         .map(
@@ -184,6 +207,11 @@ D08: We won't buy this at $29.`,
         )
         .join("") +
       "</tbody></table>" +
+      "<p><b>Fields changed</b> · " +
+      changes.Manual +
+      " manual and " +
+      changes.Assisted +
+      " assisted. This counts labels, conflict flags and review boxes that differ from their initial state. Reading, repeated edits and the written decision are excluded.</p>" +
       "<p>Only C02 and D09 paid us. C05 and D04 paid other vendors. C03 and D08 expressed interest and rejected the offer.</p>";
   }
   el("begin").onclick = () => {

@@ -131,6 +131,18 @@ for (const batch of ["A", "B"]) {
   assert.ok(decisionReady(state));
   assert.match(brief(state), /Payment → Other spend/);
   assert.doesNotMatch(brief(state, false), /RivalCloud|FrameDeck/);
+  assert.throws(() => brief({ ...state, needsRecheck: true }));
+  const launch = { ...state, choice: "Proceed with launch" };
+  assert.ok(!decisionReady(launch));
+  assert.throws(() => brief({ ...launch, rationale: " " }));
+  const exception = { ...launch, rationale: "A bounded, reversible rollout" };
+  assert.match(brief(exception, false), /Why launch below target — A bounded/);
+  assert.doesNotMatch(brief({ ...exception, target: 1 }), /reversible rollout/);
+  assert.doesNotMatch(
+    brief({ ...exception, choice: "Pause" }),
+    /reversible rollout/,
+  );
+  assert.ok(decisionReady({ ...launch, target: 1 }));
   assert.ok(!decisionReady({ ...state, reason: "  " }));
   assert.ok(!decisionReady({ ...state, choice: "  " }));
   undo(rival);

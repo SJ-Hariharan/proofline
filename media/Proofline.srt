@@ -1,37 +1,37 @@
 1
-00:00:00,320 --> 00:00:04,695
+00:00:00,360 --> 00:00:04,735
 Two studios paid $49. But did they both pay us?
 
 2
-00:00:05,600 --> 00:00:11,125
+00:00:05,640 --> 00:00:11,165
 Before betting a sprint on a launch, a founder needs to check what customers actually bought.
 
 3
-00:00:12,040 --> 00:00:16,465
+00:00:12,120 --> 00:00:16,545
 Open Proofline and paste the interview notes, or import a spreadsheet.
 
 4
-00:00:17,439 --> 00:00:24,040
+00:00:17,479 --> 00:00:24,080
 Here are fourteen synthetic quotes from twelve design studios. A repeat speaker only counts once.
 
 5
-00:00:25,000 --> 00:00:31,250
+00:00:25,040 --> 00:00:31,290
 Before I see the results, I set my target. Two studios must pay us $49 a month.
 
 6
-00:00:32,200 --> 00:00:39,625
+00:00:32,240 --> 00:00:39,665
 A small, open-weight classifier reads each quote in the browser. No login, API fees or uploads.
 
 7
-00:00:40,560 --> 00:00:47,485
+00:00:40,600 --> 00:00:47,525
 I can inspect the words behind a prediction. Separate checks flag contradictions and risky payment claims.
 
 8
-00:00:48,440 --> 00:00:56,090
+00:00:48,480 --> 00:00:56,130
 Studio one loves the idea. Eight lines later, the same studio refuses the price. I keep the objection.
 
 9
-00:00:57,040 --> 00:01:01,315
+00:00:57,080 --> 00:01:01,355
 Studio two paid for our review tool. I confirm the payment.
 
 10
@@ -43,37 +43,49 @@ Here's the trap. Studio four paid the right amount, but FrameDeck is a competito
 I mark that as other spend. Our apparent two payments become one. We've missed our target.
 
 12
-00:01:15,039 --> 00:01:20,690
+00:01:15,080 --> 00:01:20,730
 Proofline drafts a follow-up question for that studio. What made them choose the other product?
 
 13
-00:01:21,640 --> 00:01:28,040
+00:01:21,679 --> 00:01:28,080
 I can revisit all twelve speakers and correct any label. Every quote stays linked to its source.
 
 14
-00:01:29,000 --> 00:01:34,450
-I choose a paid pilot. Before I can export, I have to say what would change my mind.
+00:01:29,039 --> 00:01:34,740
+I can still launch. If I do, I have to explain what evidence outweighs the shortfall.
 
 15
-00:01:35,399 --> 00:01:39,975
-If fewer than three of the next ten studios pay, I'll revisit the price.
+00:01:35,679 --> 00:01:41,130
+I choose a paid pilot. Before I can export, I have to say what would change my mind.
 
 16
-00:01:40,920 --> 00:01:45,870
-The brief preserves my decision, the correction and the next interview questions.
+00:01:42,080 --> 00:01:46,655
+If fewer than three of the next ten studios pay, I'll revisit the price.
 
 17
-00:01:46,839 --> 00:01:50,789
-I can leave the quotes out of the download. Nothing gets sent.
+00:01:47,640 --> 00:01:52,590
+The brief preserves my decision, the correction and the next interview questions.
 
 18
-00:01:51,720 --> 00:01:58,495
-We estimate about three minutes saved per batch. That's a planning estimate, so we built a timer to test it.
+00:01:53,520 --> 00:01:57,470
+I can leave the quotes out of the download. Nothing gets sent.
 
 19
-00:01:59,479 --> 00:02:05,130
-Try both rounds yourself. Compare time, payment mistakes and missed contradictions.
+00:01:58,440 --> 00:02:05,640
+In two synthetic tasks, browser tests showed thirteen fields to change by hand, and four with assistance.
 
 20
-00:02:06,080 --> 00:02:10,655
+00:02:06,600 --> 00:02:13,275
+For the full review, we estimate two minutes and forty-five seconds saved. We haven't timed founders yet.
+
+21
+00:02:14,200 --> 00:02:20,025
+So we built a test. Each round starts with fourteen quotes, already grouped by customer.
+
+22
+00:02:21,000 --> 00:02:26,650
+Try both rounds yourself. Compare time, payment mistakes and missed contradictions.
+
+23
+00:02:27,560 --> 00:02:32,135
 Proofline gives founders time to decide which bet is worth making.

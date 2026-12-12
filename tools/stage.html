@@ -110,6 +110,54 @@
         font: 26px monospace;
         letter-spacing: -1px;
       }
+      .compare {
+        width: 1280px;
+        margin: auto;
+      }
+      .compare small {
+        color: #d5e7dc;
+        font-size: 23px;
+        font-weight: 500;
+        margin: 38px 0;
+      }
+      .compare small:first-child {
+        color: #c3f3a7;
+        letter-spacing: 2px;
+        font-weight: bold;
+      }
+      .compare h1 {
+        font:
+          normal 74px/1.05 Georgia,
+          serif;
+        letter-spacing: -2px;
+        margin: 0 0 60px;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-block: 35px;
+        border-block: 1px solid #ffffff45;
+        font-size: 31px;
+      }
+      .columns div + div {
+        border-left: 1px solid #ffffff45;
+        padding-left: 90px;
+      }
+      .columns strong {
+        display: block;
+        font:
+          normal 150px/1.15 Georgia,
+          serif;
+        letter-spacing: -5px;
+        margin: 2px 0 14px;
+      }
+      .columns div + div strong {
+        color: #c3f3a7;
+      }
+      .columns p {
+        margin: 0;
+        font-size: 28px;
+      }
       #slate[hidden] {
         display: none;
       }

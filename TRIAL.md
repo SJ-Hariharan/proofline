@@ -21,6 +21,12 @@ Both rounds use the same form, with 14 excerpts already grouped under 12 IDs. Ma
 
 This design isolates review work. It differs from the broader end-to-end estimate in [the project story](DEVPOST.md#time-saved-report), so report the two separately. The study form does not require a specific decision. The payment and conflict scores measure evidence handling only.
 
+### A reproducible check of the work involved
+
+The results screen also counts labels, conflict flags and review boxes whose final values differ from the starting form. No individual keystrokes or intermediate changes are tracked. This count stays on the screen and is excluded from the anonymous export.
+
+The [browser test](tests/study.js) independently compares the controls before and after an answer-key run in both modes, on both batches, in all four orders. Each batch needed 13 changed fields by hand (12 labels and one flag) and 4 assisted (one correction and three review checks). A separate run deliberately accepts a rival payment to verify the error warning. These are scripted checks on synthetic inputs. A person still has to read the notes, reason about the labels and write a decision. The field counts cannot establish minutes saved.
+
 ## Collecting results
 
 Each volunteer can download their own anonymous JSON file. It contains the study version, sequence, batch, method, duration in milliseconds, number of correct speaker labels, payment attribution errors and whether the conflict set is correct. The decision text, name, timestamp and contact details are excluded. Collect files only with permission. Do not commit participant files. Automated browser checks do not count as participants.

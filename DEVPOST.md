@@ -22,7 +22,7 @@ The initial two payment signals become one qualifying customer. Proofline calcul
 
 ## Human judgment
 
-Proofline can spot transaction language. Only the founder knows whether the purchased product, terms and customer fit the question. Neither the classifier nor a positive quote can credit a sale. The founder must resolve all flags, choose an action and say what evidence would reverse it. Even after missing the target, the founder can choose to launch. The app will ask what justifies that choice.
+Proofline can spot transaction language. Only the founder knows whether the purchased product, terms and customer fit the question. Neither the classifier nor a positive quote can credit a sale. The founder must resolve all flags, choose an action and say what evidence would reverse it. Even after missing the target, the founder can choose to launch and record why. If the evidence changes, the founder must check the decision again.
 
 The brief keeps the initial and corrected labels side by side. The founder can omit quotes from the exported copy. The system never contacts a customer or changes a price.
 
@@ -52,11 +52,13 @@ The estimate is **165 seconds saved per batch, about 49%**. It allows ten second
 
 [Try the timing study](https://sj-hariharan.github.io/proofline/trial.html). Its two matched rounds measure the narrower task of reviewing pre-grouped quotes and recording a decision. It reports time and evidence errors together. Transcription is excluded from both comparisons.
 
+**What we measured.** A [browser test](tests/study.js) compared the starting and finished forms on two synthetic batches in all four study orders. Matching every answer took 13 field changes manually (12 labels and a conflict flag) and four with assistance (one competitor correction and three review boxes). Nine fewer fields changed in each batch. Reading time and writing the decision are excluded from this count. We also deliberately accepted the wrong payment to check the warning. Automated timings were discarded.
+
 ## AI disclosure
 
 - **Runtime**. Proofline's original four-class logistic regression classifier runs in plain JavaScript. The team supplies the open weights, 256 synthetic training examples and deterministic training code. The 71 kB weight file is included. Each analysis performs one local classification per nonblank quote, 14 for the example. Startup analyzes the default example once. Editing a label reuses stored results. The optional study runs 14 classifications in its assisted round. No provider account, hosted model calls, billable tokens, paid credits or subscriptions are used at runtime. Rules and question templates are deterministic.
 - **Development**. OpenAI Codex (GPT-6) assisted with ideation, design, coding, synthetic data, testing, documentation and demo production. The development account is separate from the shipped tool. Codex is never called by Proofline.
-- **Video**. The demo uses local synthetic narration from [Hexgrad Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an Apache-2.0 open-weight model, via the ONNX community conversion, kokoro-js and the af_heart voice. Twenty narrated clips were generated for the video. No speech model is loaded by the application.
+- **Video**. The demo uses local synthetic narration from [Hexgrad Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an Apache-2.0 open-weight model, via the ONNX community conversion, kokoro-js and the af_heart voice. The video includes 23 narration clips. No speech model is loaded by the application.
 - **Other tools**. The interface uses original HTML, CSS, JavaScript and SVG. Development and recording use Node.js, npm, Playwright, Chromium, Firefox, WebKit, axe-core, Prettier and FFmpeg. GitHub hosts the repository and static demo. These tools do not process customer input for inference.
 
 ## Responsible AI

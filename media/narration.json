@@ -12,11 +12,14 @@
 {"scene":"other","line":"I mark that as other spend. Our apparent two payments become one. We've missed our target."},
 {"scene":"questions","line":"Proofline drafts a follow-up question for that studio. What made them choose the other product?"},
 {"scene":"scan","line":"I can revisit all twelve speakers and correct any label. Every quote stays linked to its source."},
+{"scene":"exception","line":"I can still launch. If I do, I have to explain what evidence outweighs the shortfall."},
 {"scene":"move","line":"I choose a paid pilot. Before I can export, I have to say what would change my mind."},
 {"scene":"reason","line":"If fewer than three of the next ten studios pay, I'll revisit the price."},
 {"scene":"report","line":"The brief preserves my decision, the correction and the next interview questions."},
 {"scene":"save","line":"I can leave the quotes out of the download. Nothing gets sent."},
-{"scene":"study","line":"We estimate about three minutes saved per batch. That's a planning estimate, so we built a timer to test it.","voice":"We estimate about three minutes saved per batch. That's a planning estimate, so we built a timer to test it."},
+{"scene":"effort","line":"In two synthetic tasks, browser tests showed thirteen fields to change by hand, and four with assistance."},
+{"scene":"estimate","line":"For the full review, we estimate two minutes and forty-five seconds saved. We haven't timed founders yet."},
+{"scene":"study","line":"So we built a test. Each round starts with fourteen quotes, already grouped by customer."},
 {"scene":"manual","line":"Try both rounds yourself. Compare time, payment mistakes and missed contradictions."},
 {"scene":"outro","line":"Proofline gives founders time to decide which bet is worth making."}
 ]

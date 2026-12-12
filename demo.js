@@ -173,6 +173,15 @@ const viewport = { width: 1600, height: 900 };
         await scroll(240);
         await at("#filter").selectOption("pending");
       },
+      exception: async () => {
+        await point("#choice");
+        await wait(500);
+        await at("#choice").selectOption({ label: "Proceed with launch" });
+        await clear();
+        await wait(650);
+        assert.ok(await at("#save").isDisabled());
+        await light("#rationale-field");
+      },
       move: async () => {
         await point("#choice");
         await wait(350);
@@ -207,12 +216,35 @@ const viewport = { width: 1600, height: 900 };
         assert.match(txt, /Payment → Other spend/);
         assert.doesNotMatch(txt, /FrameDeck/);
       },
+      effort: async () => {
+        await slate(`<div class="compare">
+          <small>01 &nbsp; / &nbsp; MEASURED IN BROWSER TESTS</small>
+          <h1>How many fields changed?</h1>
+          <div class="columns">
+            <div>Manual<strong>13</strong><p>12 labels + 1 conflict flag</p></div>
+            <div>Assisted<strong>4</strong><p>1 correction + 3 review checks</p></div>
+          </div>
+          <small>Two synthetic batches · Same correct labels · Reading and decision excluded</small>
+        </div>`);
+      },
+      estimate: async () => {
+        await slate(`<div class="compare">
+          <small>02 &nbsp; / &nbsp; ESTIMATED TIME FOR 14 PREPARED QUOTES</small>
+          <h1>How long to a written decision?</h1>
+          <div class="columns">
+            <div>Manual<strong>5:35</strong><p>Group, check and cite by hand</p></div>
+            <div>Assisted<strong>2:50</strong><p>Import, verify and export</p></div>
+          </div>
+          <small>Both allow 60 seconds for priority checks and 45 seconds for the decision.</small>
+        </div>`);
+      },
       study: async () => {
         await page.locator("iframe").evaluate((e) => (e.src = "../trial.html"));
         await at("#sequence").selectOption("0");
         await wait(350);
         await scroll(0);
         await clear();
+        await slate("");
       },
       manual: async () => {
         await click("#begin");

@@ -15,6 +15,8 @@ The first screen is a working synthetic example. FrameDeck is a competing produc
 3. The original two claims now yield one qualifying payment. Read the follow-up questions. Open **All speakers** to check the rest of the quotes or change a label. **Undo** reverses a review.
 4. Choose a next move, then state what would change your mind. Preview the decision brief. Uncheck **Include quotes** for a shorter version, or keep them for the source log. Download as text or use the print dialog.
 
+Try **Proceed with launch** when the target is missed. The founder can override the threshold by explaining why. The explanation travels with the decision in the brief. If a label changes after a decision is drafted, the founder must check the decision against the updated evidence before exporting.
+
 To replay from input, choose **New analysis → Load example → Analyze evidence**.
 
 ## Offline setup
@@ -60,6 +62,6 @@ npm run test:e2e
 ALL=1 npm run test:e2e
 ```
 
-The first command runs quote, import, review and redaction checks, reproduces all weights and reports the synthetic benchmark. The browser suite exercises the app in offline Chromium and checks key views with axe-core. Setting ALL=1 adds Firefox and WebKit for the main workflow. The timing study is tested separately with simulated entries. Those test results are discarded. See [trial instructions](TRIAL.md) for collecting real measurements and [demo production](media/README.md) for the optional screen recording.
+The first command runs quote, import, review and redaction checks, reproduces all weights and reports the synthetic benchmark. The browser suite exercises the app in offline Chromium and checks key views with axe-core. Setting ALL=1 adds Firefox and WebKit for the main workflow. The paired study test counts form fields that change. It discards automated timings. See [trial instructions](TRIAL.md) for collecting human measurements and [demo production](media/README.md) for the optional screen recording.
 
 Built for the [AI Agents for Founders Challenge at HETIC](https://ai-agents-founders-hetic-26.devpost.com/). See [the project story](DEVPOST.md) for the time-saved report, human checkpoint and AI disclosure.

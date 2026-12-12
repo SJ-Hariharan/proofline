@@ -97,17 +97,25 @@
     );
     return plans.slice(0, 2);
   }
+  function needsRationale(s) {
+    return (
+      s.choice.trim() === "Proceed with launch" &&
+      inspect(s.people, s.target).gap > 0
+    );
+  }
   function decisionReady(s) {
     return !!(
       s.people.length &&
       !s.people.some(pending) &&
       s.choice.trim() &&
-      s.reason.trim()
+      s.reason.trim() &&
+      !s.needsRecheck &&
+      (!needsRationale(s) || s.rationale?.trim())
     );
   }
   function brief(s, includeQuotes = true) {
     if (!decisionReady(s))
-      throw Error("Review the flagged evidence and record a decision first.");
+      throw Error("Finish the evidence review and decision first.");
     const { people, question, target, choice, reason } = s;
     const r = inspect(people, target);
     const lines = [
@@ -118,7 +126,10 @@
       "",
       "FOUNDER DECISION",
       choice,
-      "Reconsider if — " + reason.trim(),
+      ...(needsRationale(s)
+        ? ["Why launch below target — " + s.rationale.trim()]
+        : []),
+      "When to reconsider — " + reason.trim(),
       "",
       "EVIDENCE",
       r.original +
@@ -187,6 +198,7 @@
     review,
     undo,
     prompts,
+    needsRationale,
     decisionReady,
     brief,
   };

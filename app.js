@@ -8,6 +8,7 @@
     review,
     undo,
     prompts,
+    needsRationale,
     decisionReady,
     brief,
   } = ProofReview;
@@ -58,15 +59,22 @@
         example: raw.trim() === example,
         choice: "",
         reason: "",
+        rationale: "",
+        needsRecheck: false,
       };
     } catch (err) {
       el("error").textContent = err.message;
       return;
     }
     undoStack = [];
+    latestBrief = "";
+    el("printed").replaceChildren();
     el("heading").textContent = question;
     el("kind").textContent = state.example ? "Synthetic example" : "Your notes";
     el("choice").value = el("reason").value = el("custom").value = "";
+    el("rationale").value = "";
+    el("recheck").hidden = true;
+    el("rechecked").checked = false;
     el("quotes").checked = true;
     edit.close();
     filter.value = state.people.some(pending) ? "pending" : "all";
@@ -131,6 +139,7 @@
  ${open ? '<span class="risk">' + disclosure + "</span>" : person.checked ? '<span class="done">✓ Reviewed</span>' : ""}</div>
  <select class="c${person.k}" aria-label="Label for ${title}">${options(person)}</select></div>
  ${person.lines.map(line).join("")}
+ ${state.example && person.lines.some((l) => l.quote.includes("FrameDeck")) ? '<small class="context"><b>Example context</b> · FrameDeck is a competing product.</small>' : ""}
  ${
    open
      ? `<div class="cardfoot"><span>${wording}</span><div class="actions">
@@ -277,6 +286,8 @@
       : "You own this decision. Check the other sources before acting.";
     el("choice").disabled =
       el("reason").disabled =
+      el("rationale").disabled =
+      el("rechecked").disabled =
       el("custom").disabled =
         locked;
     el("decision").classList.toggle("locked", locked);
@@ -287,17 +298,29 @@
     el("custom").hidden = choice !== "Another action";
     state.choice = el("custom").hidden ? choice : el("custom").value;
     state.reason = el("reason").value;
+    const rationaleNeeded = needsRationale(state);
+    el("rationale-field").hidden = !rationaleNeeded;
+    state.rationale = rationaleNeeded ? el("rationale").value : "";
+    state.needsRecheck = !el("recheck").hidden && !el("rechecked").checked;
     el("save").disabled = !decisionReady(state);
     const r = inspect(state.people, state.target);
-    el("recheck").textContent =
-      !r.open && choice === "Proceed with launch" && r.gap > 0
-        ? "Your payment target was missed. What evidence justifies launching anyway?"
-        : "";
     el("hint").textContent = r.open
       ? ""
-      : el("save").disabled
-        ? "Choose a move and explain when you would reconsider."
-        : "Ready to export · " + peopleLabel(state.people.length) + " included";
+      : rationaleNeeded && !state.rationale.trim()
+        ? "Explain why you would launch below the payment target."
+        : state.needsRecheck
+          ? "Evidence changed. Review the updated count before export."
+          : el("save").disabled
+            ? "Choose a move and explain when you would reconsider."
+            : "Ready to export · " +
+              peopleLabel(state.people.length) +
+              " included";
+  }
+  function evidenceChanged() {
+    if (state.choice.trim() || state.reason.trim() || state.rationale.trim()) {
+      el("recheck").hidden = false;
+      el("rechecked").checked = false;
+    }
   }
   function setView(view) {
     filter.value = view;
@@ -309,6 +332,7 @@
     undoStack.push({ index, k: p.k, checked: p.checked });
     if (k === null) undo(p);
     else review(p, k);
+    evidenceChanged();
     render();
     if (!state.people.some(pending) && filter.value === "pending") {
       el("decision-heading").focus({ preventScroll: true });
@@ -355,6 +379,7 @@
       k: prev.k,
       checked: prev.checked,
     });
+    evidenceChanged();
     render();
   };
   el("summary").onclick = (e) => {
@@ -377,7 +402,8 @@
   };
   labels.forEach((l, k) => filter.add(new Option(l, k)));
   filter.onchange = () => setView(filter.value);
-  for (const id of ["choice", "custom", "reason"]) el(id).oninput = updateForm;
+  for (const id of ["choice", "custom", "reason", "rationale", "rechecked"])
+    el(id).oninput = updateForm;
   el("run").onclick = run;
   el("create").onclick = () => showEditor(true);
   el("sources").onclick = () => showEditor(false);
@@ -411,7 +437,8 @@
  <h3>${esc(state.question)}</h3>
  <div class="outcome"><b>${r.original} payment signals → ${r.confirmed} confirmed</b><p>Target of ${state.target} · ${r.headline}. ${r.sensitivity}</p></div>
  <h4>Founder decision</h4><b>${esc(state.choice)}</b>
- <p>${esc(state.reason)}</p>
+ ${needsRationale(state) ? "<p><b>Why launch below target</b> · " + esc(state.rationale.trim()) + "</p>" : ""}
+ <p><b>When to reconsider</b> · ${esc(state.reason)}</p>
  <h4>Changes to the evidence</h4>
  ${r.corrected.map((p) => "<p>" + esc(p.name) + " (" + source(p) + ") · " + labels[p.initial] + " → " + labels[p.k] + "</p>").join("") || "<p>No label changes.</p>"}
  ${recommendations()}

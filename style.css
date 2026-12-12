@@ -425,6 +425,12 @@ details p {
   color: var(--orange);
   margin-top: 4px;
 }
+.context {
+  background: var(--light);
+  color: var(--green);
+  border-radius: 7px;
+  padding: 8px 12px;
+}
 .cardfoot {
   border-top: 1px solid #e6ece6;
   margin-top: 15px;
@@ -562,12 +568,26 @@ textarea {
   padding: 12px;
 }
 #hint:not(:empty),
-#custom,
-#recheck:not(:empty) {
+#custom {
   margin-top: 8px;
 }
+#rationale-field label,
 #recheck {
   color: var(--orange);
+}
+#recheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px;
+  background: #fff1e5;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+#rechecked {
+  flex-shrink: 0;
+  accent-color: var(--green);
 }
 .sitefoot {
   min-height: 75px;
