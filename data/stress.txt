@@ -1,0 +1,55 @@
+# Synthetic, single-speaker pricing excerpts written after the first deployed version.
+# Labels describe a reported transaction, refusal, interest, or insufficient evidence.
+# A report is always a candidate. It does not establish who was paid or at what price.
+[Paid]
+We paid the full INR 2,499 by UPI last night.
+Our corporate card was charged for all six licenses on the first of May.
+My cofounder paid your invoice on Tuesday.
+We sent you a deposit of 300 euros yesterday.
+We’ve already purchased the upgrade, thanks.
+The first instalment went through this morning.
+We wired the balance once the contract arrived.
+You took £19 from my account on Friday for the subscription.
+I bought a seat for everyone on the operations team.
+We paid €49,00 for one month of access.
+I transferred ₹899 to the account on the invoice.
+Our finance department settled your bill in full.
+[Objection]
+For this fee the answer is no.
+At that rate, we'd stay on paper.
+I like the interface but your pricing is too steep.
+We cannot justify that much per editor.
+There's no space for this in this quarter's budget.
+We’re not going to spend money on another dashboard.
+I won't renew once the discount runs out.
+Your tool costs too much for a volunteer project.
+Our accountant vetoed the purchase because of the fee.
+That's outside the price range we'd accept.
+We'd never buy without data export.
+Please take us off the list. We aren't interested.
+[Interest]
+Could we see your team plan in action?
+If the price stays there I'd pay in September.
+I put my name down for the next cohort.
+This looks great for our remote staff.
+I’d like to try it with a real client next week.
+I'd buy the annual version after a month of testing.
+Please send pricing for a team of nine.
+We've been hoping for something like this.
+What would it take to start a trial tomorrow?
+We're interested in a pilot once the integration is ready.
+Could you reserve three seats for us?
+We would use your tool every time we onboard a client.
+[Unclear]
+I paid close attention to the trial terms.
+The invoice says we paid, but our bank still shows a hold.
+We paid with promotional credits and spent nothing out of pocket.
+We paid 0.00 after the voucher.
+They paid us $49 to give feedback.
+I almost paid for the add-on last week.
+We paid last week. It was a test transaction in the sandbox.
+We bought the plan but the transfer was reversed.
+Our accountant thinks we paid the invoice.
+We signed up for a paid plan. Billing begins after the trial.
+We paid by card, but the transaction is still processing.
+We work from two offices in the same city.
