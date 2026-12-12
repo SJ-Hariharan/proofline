@@ -118,22 +118,26 @@
     const title = esc(person.name);
     const label = labels[person.k];
     const open = pending(person);
-    const disclosure = person.mixed
-      ? "Conflicting signals"
-      : person.initial === PAY
-        ? "Verify payment"
-        : "Check context";
+    const disclosure = person.paymentConflict
+      ? "Check payment status"
+      : person.mixed
+        ? "Conflicting signals"
+        : person.initial === PAY
+          ? "Verify payment"
+          : "Check context";
     const button =
       person.initial === PAY
         ? "Counts for us"
         : person.initial === NO
           ? "Keep objection"
           : "Keep " + label.toLowerCase();
-    const wording = person.mixed
-      ? "Which statement matters for this offer?"
-      : person.initial === PAY
-        ? "Did they pay for your offer at this price?"
-        : "Is there evidence of a qualifying payment?";
+    const wording = person.paymentConflict
+      ? "Was the payment retained? Check every line before counting it."
+      : person.mixed
+        ? "Which statement matters for this offer?"
+        : person.initial === PAY
+          ? "Did they pay for your offer at this price?"
+          : "Is there evidence of a qualifying payment?";
     return `<article data-i="${index}">
  <div class="row cardhead"><div class="speaker"><h3>${title}</h3>
  ${open ? '<span class="risk">' + disclosure + "</span>" : person.checked ? '<span class="done">✓ Reviewed</span>' : ""}</div>

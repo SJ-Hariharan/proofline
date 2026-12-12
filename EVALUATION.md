@@ -27,6 +27,21 @@ Rows are expected labels. Columns are assigned labels.
 
 “I joined your waiting list during the event” was classified as Unclear. That loses a signal of interest. The review can correct it. A more consequential example is the named competitor in the demo. The full pipeline tags it as a payment reference and makes a human resolve it before counting it.
 
+## Harder wording and missed payments
+
+We wrote [48 more synthetic cases](data/stress.txt) after deploying the first classifier and committed the cases and runner before testing them. Each label has 12 cases. This second set explores indirect payment reports, idioms, trial credits, reversals and less explicit intent. It was written by the same project, with knowledge of the design.
+
+| Check | Correct labels | False payment suggestions out of 36 | Reports routed to review out of 12 |
+| --- | ---: | ---: | ---: |
+| First run, [commit 938ffef](https://github.com/SJ-Hariharan/proofline/tree/938ffef) | 37/48 | 2 | 10 |
+| After revising checks on these examples | 41/48 | 0 | 12 |
+
+Run `npm run evaluate -- --stress --detail` in either version. The runner checks for exact normalized duplicates between this set, the training data and the original 80 examples. The first run confused paying close attention and a sandbox transaction with actual purchases. Neither could count without review. It also missed an instalment and a withdrawal from an account. The revised checks distinguish non-monetary language, recognize more payment methods and route indirect claims to the founder.
+
+The seven remaining misses all become Unclear. Three report money changing hands and reach review, including “My cofounder paid your invoice on Tuesday.” An accountant vetoing a purchase and three softer expressions of interest remain outside the priority queue. Always scan the other speakers. The second row is a regression result after addressing known failures. Both sets are synthetic and neither measures reliability in real customer interviews.
+
+A separate multi-line test pairs a positive transaction with a later refund for the same ID. The default becomes Unclear, the founder sees both lines, and the brief asks how much was retained. The test also checks decimal commas, European and Indian grouping, currency suffixes and price warnings. Some formats are ambiguous. A single separator followed by three digits is interpreted as thousands.
+
 ## Model details
 
 Training uses full-batch gradient descent on a four-class softmax with an L2 penalty on non-bias weights. There are 240 epochs. Repeated words are binary features. Adjacent word pairs receive a factor of 1.2 and four-character fragments a factor of 0.33. The training code quantizes coefficients in thousandths. The published script includes every weight. Run `node tools/train.js --check` to reproduce it.

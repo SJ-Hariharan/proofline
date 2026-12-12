@@ -72,6 +72,10 @@
       "What led you to choose that product, and what happened the last time you considered switching?",
     );
     add(
+      (p) => p.paymentConflict,
+      "What happened to the original charge, and how much, if anything, was ultimately retained?",
+    );
+    add(
       (p) => p.mixed,
       "You mentioned both a benefit and a concern. What did you ultimately decide, and why?",
     );
@@ -174,7 +178,11 @@
           labels[p.k] +
           " · initial " +
           labels[p.initial] +
-          (p.mixed ? " · conflict" : "") +
+          (p.paymentConflict
+            ? " · disputed payment status"
+            : p.mixed
+              ? " · conflict"
+              : "") +
           (p.checked ? " · reviewed" : " · unreviewed"),
         ...p.lines.map(
           (l) =>

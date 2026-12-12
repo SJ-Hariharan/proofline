@@ -182,6 +182,21 @@ async function exercise(engine) {
     assert.equal(await l("article img").count(), 0);
     assert.equal(await l("article").count(), 2);
     await l("#create").click();
+    await l("#question").fill("Will customers pay €49/mo?");
+    await l("#target").fill("1");
+    await l("#notes").fill(
+      "A: We paid €49,99 for the monthly plan.\nB: We're very small.\na: The bank refunded us.",
+    );
+    await l("#run").click();
+    assert.equal(await l("article").count(), 1);
+    assert.match(await l(".risk").innerText(), /Check payment status/);
+    assert.match(await l(".warning").first().innerText(), /amount/);
+    assert.equal(await l("article select").inputValue(), "3");
+    assert.ok(await l("#choice").isDisabled());
+    await l('[data-action="confirm"]').click();
+    assert.match(await l(".score").innerText(), /0\s*\/\s*1/);
+    assert.match(await l(".questions").innerText(), /ultimately retained/);
+    await l("#create").click();
     await l("#question").fill("<svg onload=alert(1)>");
     await l("#target").fill("2");
     await l("#notes").fill("P: I like this.");

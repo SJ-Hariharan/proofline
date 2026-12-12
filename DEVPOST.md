@@ -36,6 +36,8 @@ A small text classifier reads words, word pairs and character fragments. A secon
 
 Our first prototype treated “We paid $0” as a payment. A standalone learned classifier also confused transaction words with completed purchases. We kept the failure cases, added explicit checks and separated reported spend from confirmed payments. In the 80-example synthetic development check, the prototype matched 50 labels, the learned classifier alone matched 63, and the whole workflow matched 79. The remaining error was a waiting-list comment marked unclear. These cases guided development and cannot predict performance on customer interviews.
 
+On [48 harder synthetic cases](EVALUATION.md#harder-wording-and-missed-payments), our first run matched 37 labels and missed two payment reports in the review queue. After revising checks on those cases, 41 labels matched and all 12 payment reports reached review. Seven statements remain unclear. One failure involved “I paid close attention.” We also added a check for refunds mentioned later by the same customer.
+
 ## Time-saved report
 
 The comparison starts with 14 prepared excerpts and ends with a written decision and supporting evidence. The times below are **estimates**. No human study result is claimed.

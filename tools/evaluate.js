@@ -13,8 +13,7 @@ const training = new Set(
 );
 console.log(stress ? "Synthetic stress cases" : "Synthetic development check");
 assert.equal(new Set(test.map(normalizeRow)).size, test.length);
-for (const row of test)
-  assert.ok(!training.has(normalizeRow(row)), row.text);
+for (const row of test) assert.ok(!training.has(normalizeRow(row)), row.text);
 function run(name, fn) {
   const matrix = labels.map(() => [0, 0, 0, 0]);
   const errors = [];
@@ -47,7 +46,7 @@ if (stress) {
   const missed = paid.filter(({ text }) => !predict(text).review);
   console.log(
     "Reported payments routed to review",
-    (paid.length - missed.length) + "/" + paid.length,
+    paid.length - missed.length + "/" + paid.length,
   );
   if (process.argv.includes("--detail")) console.table(missed);
 }

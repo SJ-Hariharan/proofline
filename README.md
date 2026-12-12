@@ -56,6 +56,7 @@ Only contributors running tests need Node.js 22 or a compatible later release.
 ```sh
 npm test
 npm run evaluate -- --detail
+npm run evaluate -- --stress --detail
 npm ci
 npx playwright install chromium firefox webkit
 npm run test:e2e

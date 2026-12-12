@@ -79,6 +79,39 @@ assert.match(predict("We paid $69.", "$49/mo").warning, /amount/);
 assert.match(predict("We paid 49.", "₹49").warning, /currency/);
 assert.equal(predict("I paid INR 1,000.", "₹1000").warning, "");
 assert.equal(predict("I paid $0.90").k, 0);
+assert.equal(predict("I paid €0,50").k, 0);
+assert.equal(predict("I paid 0,00 EUR").k, 3);
+assert.equal(predict("I paid 1.234,50 EUR", "€1,234.50").warning, "");
+assert.equal(predict("We paid Rs. 1,23,456", "₹123456").warning, "");
+assert.match(predict("I paid €49,99", "€49").warning, /amount/);
+assert.match(predict("We paid ₹1,23,45", "₹12345").warning, /format/);
+assert.match(predict("I paid $59", "$59 or $88").warning, /several/);
+assert.equal(predict("My business debit card was charged today.").k, 0);
+assert.equal(predict("The second installment went through at noon.").k, 0);
+assert.equal(predict("You deducted a fee from my bank account.").review, true);
+for (const text of [
+  "I paid very little attention.",
+  "We paid $19 in sandbox mode.",
+  "We paid $49, still processing.",
+  "We bought seats in the test environment.",
+]) {
+  assert.equal(predict(text).k, 3, text);
+  assert.ok(predict(text).review, text);
+}
+for (const denial of [
+  "The bank refunded us.",
+  "That transfer bounced.",
+  "We never paid after all.",
+  "I got my money back.",
+]) {
+  const group = analyze("K9: We paid $9.\nOther: No comment.\nk9: " + denial);
+  assert.equal(group[0].initial, 3);
+  assert.equal(group[0].paymentConflict, true);
+  assert.ok(pending(group[0]));
+  review(group[0], group[0].k);
+  assert.equal(inspect(group, 1).confirmed, 0);
+  assert.match(prompts(group)[0].question, /retained/);
+}
 assert.equal(predict("I love it but I won’t pay $49.").mixed, true);
 assert.equal(analyze("A: A\na: B\n\n A: C")[0].lines[2].n, 4);
 assert.equal(analyze("A: hello\nB: hello").length, 2);
