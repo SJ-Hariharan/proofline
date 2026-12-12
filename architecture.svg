@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="960" viewBox="0 0 1560 960">
+<title>Proofline architecture · offline training and in-browser analysis</title>
+<defs>
+<marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0l12 6-12 6z" fill="#347263"/></marker>
+</defs>
+<rect width="1560" height="960" fill="#f8f8f3" rx="28"/>
+<g font-family="Arial,sans-serif" fill="#153930">
+<text x="68" y="88" font-size="55" font-family="Georgia,serif" letter-spacing="-1.5">Proofline  /  How a quote becomes evidence</text>
+<rect x="67" y="135" width="1426" height="130" fill="#e6eee5" rx="20"/>
+<g font-size="24" font-weight="bold">
+<text x="96" y="186">Offline training</text><text x="484" y="186">Multiclass logistic regression</text><text x="1068" y="186">Open weights · 71 kB</text>
+</g>
+<g font-size="22">
+<text x="96" y="227">256 synthetic quotes</text><text x="484" y="227">Words, pairs and character fragments</text><text x="1068" y="227">2,382 features · 4 classes</text>
+</g>
+<g fill="none" stroke="#347263" stroke-width="3" marker-end="url(#arrow)">
+<path d="M357 202h80"/><path d="M937 202h80"/><path d="M1270 265v56H780v66" stroke-dasharray="8 7"/>
+<path d="M484 493h80"/><path d="M990 493h80"/><path d="M1285 597v69"/><path d="M1075 775h-80"/><path d="M568 775h-80"/>
+</g>
+<text x="68" y="340" fill="#306553" font-family="monospace" font-weight="bold" font-size="21" letter-spacing="2">RUNTIME  /  IN THE BROWSER</text>
+<g stroke="#c8d4cc" stroke-width="2" fill="white">
+<rect x="68" y="395" width="416" height="202" rx="18"/><rect x="572" y="395" width="416" height="202" rx="18"/><rect x="1076" y="395" width="416" height="202" rx="18"/>
+<rect x="1076" y="674" width="416" height="202" rx="18"/><rect x="572" y="674" width="416" height="202" rx="18" fill="#ffedde"/><rect x="68" y="674" width="416" height="202" rx="18" fill="#113f38"/>
+</g>
+<g font-size="27" font-weight="bold">
+<text x="96" y="448">01   Parse notes</text><text x="600" y="448">02   Classify each line</text><text x="1104" y="448">03   Check claims</text>
+<text x="1104" y="727">04   Group by speaker</text><text x="600" y="727">05   Founder review</text><text x="96" y="727" fill="#c3f3a7">06   Decision brief</text>
+</g>
+<g font-size="23">
+<text x="96" y="495">Set a payment target.<tspan x="96" dy="34">Read pasted text or a local file.</tspan><tspan x="96" dy="34">Keep IDs and line numbers.</tspan></text>
+<text x="600" y="495">Score four possible labels.<tspan x="600" dy="34">Expose the strongest terms.</tspan><tspan x="600" dy="34">Flag weak predictions.</tspan></text>
+<text x="1104" y="495">Look for failed transactions,<tspan x="1104" dy="34">negation, outside purchases</tspan><tspan x="1104" dy="34">and price mismatches.</tspan></text>
+<text x="1104" y="774">Count each ID once.<tspan x="1104" dy="34">Prioritize contradictions</tspan><tspan x="1104" dy="34">and payment references.</tspan></text>
+<text x="600" y="774">Resolve flags. Verify the offer.<tspan x="600" dy="34">Choose an action and state</tspan><tspan x="600" dy="34">what would reverse it.</tspan></text>
+<text x="96" y="774" fill="white">Link corrections to quotes.<tspan x="96" dy="34">Draft follow-up questions.</tspan><tspan x="96" dy="34">Download locally or print.</tspan></text>
+</g>
+<text x="68" y="926" font-size="21" fill="#526860">No remote inference, account or database. Interview text stays in memory unless the reviewer exports it.</text>
+</g></svg>

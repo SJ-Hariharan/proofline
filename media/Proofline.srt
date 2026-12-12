@@ -1,0 +1,79 @@
+1
+00:00:00,320 --> 00:00:04,695
+Two studios paid $49. But did they both pay us?
+
+2
+00:00:05,600 --> 00:00:11,125
+Before betting a sprint on a launch, a founder needs to check what customers actually bought.
+
+3
+00:00:12,040 --> 00:00:16,465
+Open Proofline and paste the interview notes, or import a spreadsheet.
+
+4
+00:00:17,439 --> 00:00:24,040
+Here are fourteen synthetic quotes from twelve design studios. A repeat speaker only counts once.
+
+5
+00:00:25,000 --> 00:00:31,250
+Before I see the results, I set my target. Two studios must pay us $49 a month.
+
+6
+00:00:32,200 --> 00:00:39,625
+A small, open-weight classifier reads each quote in the browser. No login, API fees or uploads.
+
+7
+00:00:40,560 --> 00:00:47,485
+I can inspect the words behind a prediction. Separate checks flag contradictions and risky payment claims.
+
+8
+00:00:48,440 --> 00:00:56,090
+Studio one loves the idea. Eight lines later, the same studio refuses the price. I keep the objection.
+
+9
+00:00:57,040 --> 00:01:01,315
+Studio two paid for our review tool. I confirm the payment.
+
+10
+00:01:02,280 --> 00:01:07,480
+Here's the trap. Studio four paid the right amount, but FrameDeck is a competitor.
+
+11
+00:01:08,440 --> 00:01:14,115
+I mark that as other spend. Our apparent two payments become one. We've missed our target.
+
+12
+00:01:15,039 --> 00:01:20,690
+Proofline drafts a follow-up question for that studio. What made them choose the other product?
+
+13
+00:01:21,640 --> 00:01:28,040
+I can revisit all twelve speakers and correct any label. Every quote stays linked to its source.
+
+14
+00:01:29,000 --> 00:01:34,450
+I choose a paid pilot. Before I can export, I have to say what would change my mind.
+
+15
+00:01:35,399 --> 00:01:39,975
+If fewer than three of the next ten studios pay, I'll revisit the price.
+
+16
+00:01:40,920 --> 00:01:45,870
+The brief preserves my decision, the correction and the next interview questions.
+
+17
+00:01:46,839 --> 00:01:50,789
+I can leave the quotes out of the download. Nothing gets sent.
+
+18
+00:01:51,720 --> 00:01:58,495
+We estimate about three minutes saved per batch. That's a planning estimate, so we built a timer to test it.
+
+19
+00:01:59,479 --> 00:02:05,130
+Try both rounds yourself. Compare time, payment mistakes and missed contradictions.
+
+20
+00:02:06,080 --> 00:02:10,655
+Proofline gives founders time to decide which bet is worth making.

@@ -1,0 +1,9 @@
+node_modules/
+footage/
+.DS_Store
+*.mp4
+
+.local/
+*.zip
+
+proofline-study*.json

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Proofline · Timing study</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      main {
+        max-width: 900px;
+      }
+      h1 {
+        font-size: clamp(32px, 4vw, 44px);
+        margin: 20px 0;
+      }
+      h2 {
+        margin: 10px 0;
+      }
+      .panel {
+        padding: 21px;
+        margin-top: 17px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        padding: 10px 5px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      .line {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: 1fr 150px 95px 90px;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .line label {
+        margin: 0;
+        font-size: 13px;
+      }
+      .line p {
+        font:
+          17px/1.35 Georgia,
+          serif;
+        color: var(--ink);
+        margin: 4px 0;
+      }
+      .line small {
+        font-size: 12px;
+      }
+      #progress {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      #stage label {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      #stage input {
+        margin: 0 6px 0 0;
+        width: 17px;
+        height: 17px;
+      }
+      #finish,
+      #begin {
+        margin-top: 15px;
+      }
+      #decisionTrial {
+        width: 100%;
+      }
+      #results {
+        overflow: auto;
+      }
+      .actions {
+        flex-wrap: wrap;
+      }
+      #warning {
+        color: #9a3a20;
+      }
+      @media (max-width: 720px) {
+        .line {
+          grid-template-columns: auto auto;
+          gap: 9px;
+        }
+        .line div {
+          grid-column: 1/-1;
+        }
+        .line small {
+          grid-column: 1/-1;
+        }
+        .panel {
+          padding: 14px;
+        }
+        .line select {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <div class="logo">
+          <img src="mark.svg" alt="" width="35" height="35" />Proofline
+        </div>
+        <a href="index.html">Open app ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="eyebrow">Timing study · Synthetic data</div>
+      <div id="intro">
+        <h1>Does the review actually save time?</h1>
+        <p>
+          Try two short rounds, one manual and one AI-assisted. Each has 14
+          quotes from 12 customers. Both use the same form with quotes already
+          grouped. In the assisted round, Proofline also suggests labels and
+          flags cases to check.
+        </p>
+        <section class="panel">
+          <h2>What to do</h2>
+          <p>
+            You sell appointment reminders for $29 a month. BellDesk and
+            PingBase are competitors. You set a target of two customers paying
+            you at that price.
+          </p>
+          <ol>
+            <li>
+              Read every speaker. Count only payments for your own offer. Mark
+              competitor payments as <b>Other spend</b>.
+            </li>
+            <li>
+              Mark a <b>Conflict</b> if the customer both praises and rejects
+              the offer. Keep the rejection as an objection.
+            </li>
+            <li>
+              Use <b>Interest</b> for intent or praise, and <b>Unclear</b> for
+              background information.
+            </li>
+            <li>
+              Choose what to do next and describe the result that would change
+              your mind.
+            </li>
+          </ol>
+          <p>
+            Use the same care in both rounds. Timing runs from opening a batch
+            to finishing the form, including corrections. Breaks between rounds
+            are excluded. You can leave at any time.
+          </p>
+          <label for="sequence">Round order</label>
+          <select id="sequence">
+            <option value="0">1 · Manual C, assisted D</option>
+            <option value="1">2 · Assisted D, manual C</option>
+            <option value="2">3 · Manual D, assisted C</option>
+            <option value="3">4 · Assisted C, manual D</option>
+          </select>
+          <p>
+            Choose the order assigned by your facilitator or use the random
+            selection. Results stay in memory until you close or refresh this
+            tab. The optional export omits your written decision and contains no
+            identifying fields.
+          </p>
+          <button class="dark" id="begin">Start round 1 →</button>
+        </section>
+      </div>
+      <div id="game" hidden>
+        <div class="row">
+          <h1 id="round" tabindex="-1"></h1>
+          <span id="progress" role="status"></span>
+        </div>
+        <p>
+          Target · 2 customers paying us $29 a month for reminders. BellDesk and
+          PingBase are competitors. Check all rows. Resolve conflicts as
+          objections.
+        </p>
+        <section class="panel">
+          <h2>Classify each customer</h2>
+          <p id="instructions"></p>
+          <div id="stage"></div>
+          <label for="decisionTrial">What would you do?</label
+          ><select id="decisionTrial">
+            <option value="">Choose a move…</option>
+            <option>Test a paid pilot</option>
+            <option>Collect more evidence</option>
+            <option>Proceed with launch</option>
+            <option>Revisit the price</option>
+            <option>Pause this idea</option>
+          </select>
+          <label for="reversal">What would make you reconsider?</label
+          ><input id="reversal" maxlength="260" autocomplete="off" />
+          <p id="warning" role="alert"></p>
+          <button class="dark" id="finish">Finish round</button>
+        </section>
+      </div>
+      <section id="intermission" hidden class="panel">
+        <h2>First round complete</h2>
+        <p>
+          Take a break if you need one. The second timer starts when you click
+          below. Both scores will appear after round two.
+        </p>
+        <button class="dark" id="continue">Start round 2 →</button>
+      </section>
+      <section id="out" hidden>
+        <h1>Your paired result</h1>
+        <div class="panel">
+          <div id="results"></div>
+          <p>
+            Compare accuracy as well as time. This is one synthetic exercise.
+            Familiarity, batch differences and order can affect both results.
+          </p>
+          <div class="actions">
+            <button id="export" class="dark">Save anonymous result ↓</button
+            ><a href="trial.html">Restart</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="features.js"></script>
+    <script src="weights.js"></script>
+    <script src="model.js"></script>
+    <script src="trial.js"></script>
+  </body>
+</html>

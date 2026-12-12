@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Proofline checks payment claims in customer interviews. Review contradictions and download a pricing decision brief. Runs in your browser."
+    />
+    <title>Proofline · Pricing evidence</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <div class="logo">
+          <img src="mark.svg" width="35" height="35" alt="" />Proofline
+        </div>
+        <span class="local"><i></i>Runs locally</span>
+        <button class="flat" id="how">How it works</button>
+        <button class="dark" id="create">
+          <span aria-hidden="true">＋</span> New analysis
+        </button>
+      </nav>
+    </header>
+    <main>
+      <noscript
+        >Enable JavaScript in your browser to run Proofline locally.</noscript
+      >
+      <div class="row meta">
+        <div class="eyebrow">
+          Pricing test <span class="divider">/</span> <span id="kind"></span>
+        </div>
+        <button id="sources" class="flat">
+          Edit sources <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <h1 id="heading"></h1>
+      <div class="overview">
+        <div id="summary" aria-label="Speaker labels"></div>
+        <div class="metrics" id="metrics"></div>
+      </div>
+      <div class="workspace">
+        <section class="evidence" aria-labelledby="evidence-heading">
+          <div class="row toolbar">
+            <h2 id="evidence-heading">Evidence review</h2>
+            <div class="controls">
+              <span id="queue"></span>
+              <select aria-label="Filter evidence" id="filter">
+                <option value="all">All speakers</option>
+                <option value="pending">Needs review</option>
+                <option value="changes">Corrections</option>
+              </select>
+            </div>
+          </div>
+          <div id="feedback" role="status"></div>
+          <div id="cards"></div>
+          <button id="more" hidden>Show more</button>
+        </section>
+        <aside aria-label="Founder checkpoint" id="checkpoint">
+          <div id="scorebox" aria-live="polite" aria-atomic="true"></div>
+          <div id="decision">
+            <div class="eyebrow">Founder checkpoint</div>
+            <h2 id="decision-heading" tabindex="-1">Your next move</h2>
+            <p id="guide"></p>
+            <div id="decision-form">
+              <label for="choice">Decision</label>
+              <select id="choice">
+                <option value="">Choose an action…</option>
+                <option>Test with a paid pilot</option>
+                <option>Revisit the price</option>
+                <option>Collect more evidence</option>
+                <option>Proceed with launch</option>
+                <option>Pause this idea</option>
+                <option>Another action</option>
+              </select>
+              <input
+                id="custom"
+                aria-label="Your custom action"
+                placeholder="Describe your next move"
+                maxlength="240"
+                hidden
+              />
+              <label for="reason">What would change your mind?</label>
+              <textarea
+                id="reason"
+                rows="3"
+                maxlength="1200"
+                placeholder="If fewer than 3 of the next 10 teams pay, I’ll revisit the price."
+              ></textarea>
+              <small id="recheck" role="status"></small>
+              <button id="save" class="dark" disabled>
+                Preview decision brief <span aria-hidden="true">→</span>
+              </button>
+              <small id="hint"></small>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer class="sitefoot">
+      <span>Proofline · Customer discovery</span
+      ><a href="trial.html" target="_blank" rel="noopener"
+        >Try the timing study ↗</a
+      ><a href="architecture.svg" target="_blank" rel="noopener"
+        >Architecture ↗</a
+      ><a
+        href="https://github.com/SJ-Hariharan/proofline"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Source ↗</a
+      >
+    </footer>
+    <dialog id="editor" aria-labelledby="edit-title">
+      <div class="row">
+        <h2 id="edit-title">Set up a pricing test</h2>
+        <button data-close class="flat">Close ×</button>
+      </div>
+      <p>
+        Paste anonymized English quotes from customers. Your notes stay in this
+        tab.
+      </p>
+      <div class="inputgrid">
+        <div>
+          <label for="question">Pricing question</label>
+          <input
+            id="question"
+            maxlength="220"
+            placeholder="Will teams pay $49/mo for our review tool?"
+          />
+        </div>
+        <div>
+          <label for="target">Payment target</label>
+          <input
+            id="target"
+            type="number"
+            min="1"
+            step="1"
+            max="1000"
+            placeholder="2"
+            aria-describedby="target-help"
+          />
+        </div>
+      </div>
+      <small id="target-help"
+        >Set a minimum number of distinct paying customers before you review the
+        quotes. The target stays fixed for this run.</small
+      >
+      <div class="row" id="notes-row">
+        <label for="notes">Quotes · one per line</label>
+        <button id="loadfile" class="flat">Import TXT, CSV or TSV ↑</button>
+        <input id="file" type="file" accept=".txt,.csv,.tsv" hidden />
+      </div>
+      <textarea
+        id="notes"
+        rows="9"
+        maxlength="300000"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="P01: I love the idea.&#10;P02: We paid $49 for the first month.&#10;P01: We can’t afford it."
+      ></textarea>
+      <small
+        >Reuse the same ID for each customer. Use <b>speaker</b> and
+        <b>quote</b> headers for CSV and TSV files. Analyzing replaces your
+        current review.</small
+      >
+      <p id="error" role="alert"></p>
+      <div class="row">
+        <button id="load">Load example</button
+        ><button class="dark" id="run">Analyze evidence →</button>
+      </div>
+    </dialog>
+    <dialog id="about" aria-labelledby="how-title">
+      <div class="row">
+        <h2 id="how-title">How Proofline works</h2>
+        <button data-close class="flat">Close ×</button>
+      </div>
+      <h3>Start with a test</h3>
+      <p>
+        Pick a minimum number of paying customers. The example needs two studios
+        paying for our own review tool. FrameDeck is a competitor.
+      </p>
+      <h3>Read the evidence</h3>
+      <p>
+        An open-weight text classifier trained on 256 synthetic English
+        statements proposes a signal for each line. Rules flag potential
+        refunds, price differences, ambiguous payments and conflicting
+        statements. Each ID counts once. Select a line’s explanation to see the
+        model cues.
+      </p>
+      <h3>Make the call</h3>
+      <p>
+        Review every flagged speaker. Mark outside purchases as Other spend.
+        Only payments you confirm for this offer count toward the target. You
+        can correct any other label, then choose an action and say what would
+        reverse it.
+      </p>
+      <h3>Know the limits</h3>
+      <p>
+        Similar names, negation, sarcasm and indirect references can fool the
+        model. Prices are checked only for common currency formats. No
+        transaction is independently verified. Check all sources before acting.
+      </p>
+      <p>
+        Use authorized data only. Analysis runs locally. Reloading clears the
+        session. A downloaded brief may include sensitive quotes.
+      </p>
+      <a href="trial.html" target="_blank" rel="noopener"
+        >Compare a manual and assisted review ↗</a
+      >
+    </dialog>
+    <dialog id="report" aria-labelledby="brief-title">
+      <div class="row">
+        <h2 id="brief-title">Decision brief</h2>
+        <button class="flat" data-close>Close ×</button>
+      </div>
+      <div id="printed"></div>
+      <div class="row export-controls">
+        <label
+          ><input type="checkbox" id="quotes" checked /> Include quotes</label
+        >
+        <div>
+          <button id="print">Print / PDF</button>
+          <button class="dark" id="download">Download .txt ↓</button>
+        </div>
+      </div>
+      <small id="notice" role="status"></small>
+    </dialog>
+    <script src="features.js"></script>
+    <script src="weights.js"></script>
+    <script src="model.js"></script>
+    <script src="review.js"></script>
+    <script src="import.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

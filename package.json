@@ -1,0 +1,19 @@
+{
+  "name": "proofline",
+  "version": "1.0.0",
+  "description": "Offline pricing evidence review for founders.",
+  "main": "index.html",
+  "scripts": {
+    "test": "node tests.js && node tools/train.js --check && node tools/evaluate.js",
+    "test:e2e": "node tests/browser.js && node tests/study.js",
+    "train": "node tools/train.js",
+    "evaluate": "node tools/evaluate.js"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2"
+  }
+}

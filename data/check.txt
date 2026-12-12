@@ -1,0 +1,85 @@
+# Synthetic challenge examples for triage. Reported payments still require a human check.
+[Paid]
+After the workshop I bought two licenses for the research team.
+I paid €120 via the link at checkout.
+We made our first payment on Thursday.
+We have paid you for the first two weeks of access.
+I purchased the basic tier over the weekend.
+We paid $14.99 per seat when the trial ran out.
+Our agency paid upfront in January.
+We just sent the deposit for the trial project.
+Our team bought the plugin on launch day.
+We paid for all five seats on one card.
+I prepaid the first quarter of service.
+The payment went through at six this evening.
+Our studio purchased the full license during the sale.
+We bought an extra seat for our intern yesterday.
+I paid for my daughter's account last July.
+We transferred the balance on Friday.
+My card was charged $80 for a month's access.
+We have already paid for support until May.
+I wired you the setup fee.
+I paid $49 for SketchFlow.
+[Objection]
+We couldn't justify the subscription fee for a team this small.
+My partner says the seats cost too much.
+That would push us outside our budget.
+We can't afford another monthly bill.
+I wouldn't spend $40 on one more app.
+Finance rejected the renewal on cost grounds.
+Another subscription is out of the question.
+That is way too expensive for one freelancer.
+No thanks, we're happy with the current setup.
+At $99 a month it's a hard no.
+We won't switch as long as your team charges per upload.
+Those prices are too steep for this department.
+You'd have to cut that price in half.
+We have no budget until next summer.
+I will not pay for basic exports.
+The premium plan is overpriced for what you get.
+We're not interested in an upgrade.
+We would rather stick with the free option.
+I would never buy a tool without offline mode.
+That's a deal breaker if seats cost extra.
+[Interest]
+I'd love a walkthrough on Monday.
+My cofounder and I would pay $20 if you added import.
+This could save our sales team a lot of time.
+Please invite my colleague to the beta.
+If you supported SSO I'd sign up tomorrow.
+Would you send me a price quote for ten people?
+I'm excited to try that.
+This seems really useful on busy days.
+I think I might buy a seat in June.
+Could I get early access?
+I like the new batch editor.
+I would consider paying an annual fee.
+I joined your waiting list during the event.
+We'd like to arrange a trial this month.
+That looks incredible.
+I intend to subscribe once my exams end.
+I'd pay more for a simpler process.
+Can you book a demo for our product team?
+We are keen to start the pilot.
+Please let me know when you launch.
+[Unclear]
+A colleague handles the invoices, so I have no idea what we pay.
+The hotel gave us a free account.
+My assistant already uses a Trello board.
+We paid zero during the first month.
+We thought we paid on Monday but it was declined.
+I paid and got my money back within a day.
+We have a signed order, but no money has changed hands.
+We paid $0.00 after credits.
+We haven't paid the bill for the new cycle.
+If we paid annually, would there be a discount?
+I wish we paid that little for storage.
+We paid $59 then canceled and got a refund.
+We do a weekly design review at the office.
+We just received your invoice for the pilot.
+We've spent three days preparing the launch.
+Our client paid for a completely different project.
+I can't remember whether we paid in April.
+We paid for another service.
+I did not say I paid for this.
+I use the software on a friend's computer.

@@ -1,0 +1,22 @@
+[
+{"scene":"title","line":"Two studios paid $49. But did they both pay us?","voice":"Two studios paid forty-nine dollars. But did they both pay us?"},
+{"scene":"context","line":"Before betting a sprint on a launch, a founder needs to check what customers actually bought."},
+{"scene":"new","line":"Open Proofline and paste the interview notes, or import a spreadsheet."},
+{"scene":"load","line":"Here are fourteen synthetic quotes from twelve design studios. A repeat speaker only counts once."},
+{"scene":"target","line":"Before I see the results, I set my target. Two studios must pay us $49 a month.","voice":"Before I see the results, I set my target. Two studios must pay us forty-nine dollars a month."},
+{"scene":"run","line":"A small, open-weight classifier reads each quote in the browser. No login, API fees or uploads.","voice":"A small, open weight classifier reads each quote in the browser. No login, A P I fees, or uploads."},
+{"scene":"explain","line":"I can inspect the words behind a prediction. Separate checks flag contradictions and risky payment claims."},
+{"scene":"conflict","line":"Studio one loves the idea. Eight lines later, the same studio refuses the price. I keep the objection."},
+{"scene":"first","line":"Studio two paid for our review tool. I confirm the payment."},
+{"scene":"second","line":"Here's the trap. Studio four paid the right amount, but FrameDeck is a competitor.","voice":"Here's the trap. Studio four paid the right amount, but Frame Deck is a competitor."},
+{"scene":"other","line":"I mark that as other spend. Our apparent two payments become one. We've missed our target."},
+{"scene":"questions","line":"Proofline drafts a follow-up question for that studio. What made them choose the other product?"},
+{"scene":"scan","line":"I can revisit all twelve speakers and correct any label. Every quote stays linked to its source."},
+{"scene":"move","line":"I choose a paid pilot. Before I can export, I have to say what would change my mind."},
+{"scene":"reason","line":"If fewer than three of the next ten studios pay, I'll revisit the price."},
+{"scene":"report","line":"The brief preserves my decision, the correction and the next interview questions."},
+{"scene":"save","line":"I can leave the quotes out of the download. Nothing gets sent."},
+{"scene":"study","line":"We estimate about three minutes saved per batch. That's a planning estimate, so we built a timer to test it.","voice":"We estimate about three minutes saved per batch. That's a planning estimate, so we built a timer to test it."},
+{"scene":"manual","line":"Try both rounds yourself. Compare time, payment mistakes and missed contradictions."},
+{"scene":"outro","line":"Proofline gives founders time to decide which bet is worth making."}
+]

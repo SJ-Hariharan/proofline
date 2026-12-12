@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Proofline demo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0d3e36;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        color: #f8fbf5;
+      }
+      #content {
+        height: 810px;
+        width: 1600px;
+        overflow: hidden;
+        position: relative;
+      }
+      iframe {
+        border: none;
+        width: 1440px;
+        height: 729px;
+        transform: scale(1.111111);
+        transform-origin: 0 0;
+        background: #f8f8f4;
+      }
+      #slate {
+        position: absolute;
+        inset: 0;
+        background: #0d3e36;
+        display: grid;
+        place-items: center;
+        z-index: 2;
+      }
+      #slate img {
+        height: 100%;
+        max-height: 810px;
+      }
+      #caption {
+        background: #0d302c;
+        position: absolute;
+        inset: auto 0 0;
+        height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        letter-spacing: -0.25px;
+        line-height: 1.35;
+        padding: 0 50px;
+        text-align: center;
+      }
+      #progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 5px;
+        background: #c3f3a7;
+      }
+      #focus {
+        position: absolute;
+        border-radius: 12px;
+        border: 3px solid #e18035;
+        box-shadow: 0 0 0 120vw #10261f47;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.18s;
+        z-index: 1;
+      }
+      #mouse {
+        position: absolute;
+        width: 30px;
+        height: 37px;
+        pointer-events: none;
+        transform: translate(-3px, -3px);
+        transition:
+          left 0.35s ease,
+          top 0.35s ease;
+        filter: drop-shadow(0 2px 2px #0004);
+        left: 85%;
+        top: 80%;
+        opacity: 0;
+        z-index: 1;
+      }
+      .end {
+        text-align: center;
+        font-family: Georgia, serif;
+        font-size: 89px;
+        line-height: 1.13;
+        letter-spacing: -3px;
+      }
+      em {
+        color: #c3f3a7;
+      }
+      small {
+        display: block;
+        font:
+          600 24px/1.5 Arial,
+          sans-serif;
+        letter-spacing: 0;
+        margin: 38px 0;
+        color: #d9eee9;
+      }
+      .link {
+        color: #c3f3a7;
+        font: 26px monospace;
+        letter-spacing: -1px;
+      }
+      #slate[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="content">
+      <iframe src="../index.html" title="Proofline"></iframe>
+      <div id="focus"></div>
+      <svg id="mouse" viewBox="0 0 30 37">
+        <path
+          d="M3 3L4 30L11 23L17 35L23 32L17 21L27 21Z"
+          fill="#113e37"
+          stroke="#fff"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <div id="slate"><img src="../media/cover.svg" alt="Proofline" /></div>
+    </div>
+    <div id="caption"></div>
+    <div id="progress"></div>
+  </body>
+</html>

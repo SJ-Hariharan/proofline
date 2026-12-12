@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<title>Proofline · Who got paid?</title>
+<defs>
+<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#76a99a" opacity=".27"/></pattern>
+<pattern id="tear" width="36" height="24" patternUnits="userSpaceOnUse"><path d="M0 0l18 17L36 0Z" fill="#fffdf4"/></pattern>
+<g id="receipt">
+ <rect x="0" y="0" width="360" height="428" fill="#fffdf4" rx="3"/>
+ <rect x="0" y="422" width="360" height="26" fill="url(#tear)"/>
+ <path d="M36 96H324M36 250H324" stroke-dasharray="7 8" stroke="#97a49a" stroke-width="3"/>
+ <text x="180" y="213" text-anchor="middle" fill="#143e34" font-family="Georgia,serif" font-weight="bold" font-size="106">$49</text>
+</g>
+</defs>
+<rect width="1500" height="1000" fill="#0d3e36"/>
+<rect width="1500" height="1000" fill="url(#dots)"/>
+<path d="M-60 810H370L630 571H1210L1570 202" fill="none" stroke="#24594d" stroke-width="6"/>
+<g fill="#fffdf4" font-family="Arial,sans-serif">
+<g transform="translate(88 91) scale(2.3)"><rect width="40" height="40" rx="12" fill="#c5f5a6"/><path d="M11 29V11h12a7 7 0 0 1 0 14h-6" stroke="#113f38" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="m16 17 3 3 5-5" stroke="#113f38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+<text x="203" y="164" font-weight="700" font-size="80" letter-spacing="-4">Proofline</text>
+<g font-size="151" font-family="Georgia,serif" letter-spacing="-6">
+<text x="82" y="443">Who</text><text x="82" y="602">got <tspan font-style="italic" fill="#c5f5a6">paid?</tspan></text>
+</g>
+<text x="92" y="786" fill="#e6f4e9" font-size="40">Check the evidence</text><text x="92" y="842" fill="#e6f4e9" font-size="40">before you launch.</text>
+<g transform="translate(713 174) rotate(-10 180 215)">
+ <use href="#receipt"/>
+ <text text-anchor="middle" x="180" y="65" fill="#5f6960" font-family="monospace" font-weight="bold" font-size="28" letter-spacing="4">STUDIO 02</text>
+ <rect x="35" y="289" width="287" height="81" rx="12" stroke="#17745b" stroke-width="4" fill="#e3f7de"/>
+ <text text-anchor="middle" x="180" y="342" fill="#166c55" font-weight="bold" font-size="30" letter-spacing="1">CONFIRMED</text>
+</g>
+<g transform="translate(1052 389) rotate(9 180 215)">
+ <rect width="360" height="434" transform="translate(-12 10)" fill="#122b22" opacity=".13"/>
+ <use href="#receipt"/>
+ <text text-anchor="middle" x="180" y="65" fill="#5f6960" font-family="monospace" font-weight="bold" font-size="28" letter-spacing="4">STUDIO 04</text>
+ <rect x="27" y="289" width="306" height="81" rx="12" stroke="#b54b27" stroke-width="4" fill="#ffebdc"/>
+ <text text-anchor="middle" x="180" y="342" fill="#9c3f21" font-weight="bold" font-size="30" letter-spacing="1">OTHER SPEND</text>
+</g>
+</g>
+</svg>

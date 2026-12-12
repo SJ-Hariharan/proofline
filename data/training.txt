@@ -1,0 +1,261 @@
+# One synthetic statement per row. Headers define classes.
+[Paid]
+I paid the invoice this morning
+We paid for our first month
+Our team bought a license
+Our studio purchased seats last week
+I sent the deposit yesterday
+I transferred the money for that
+We prepaid the subscription fee
+The card payment went through
+The deposit cleared
+Our first payment has cleared
+We've paid for the service
+We already paid for this subscription
+Our company bought your software
+We upgraded to your paid plan
+They charged our card yesterday
+We wired our first payment
+We paid in full
+I just bought a copy
+I paid for your service online
+I settled your invoice
+We paid for ten seats
+We actually bought it
+I handed over the cash
+We put down a deposit
+The transaction was successful
+We purchased the premium edition
+I purchased a subscription for my team
+I finally paid the bill
+We just paid you via bank transfer
+I bought this last night
+I have already paid
+I've paid for this before
+I transferred the fee
+I bought your annual plan
+I wired the money
+We paid the balance in March
+We sent you the first installment
+Our team paid for the pilot
+We have purchased an upgrade
+We already bought it
+The amount was debited from my account
+My payment was successful
+We actually paid the entire fee
+My card was charged
+I paid you today
+I paid last month after the trial
+We paid out of pocket
+I put a deposit down
+We completed the purchase
+We paid for the first year up front
+I made the payment
+We purchased the full version
+We paid in advance
+I upgraded to the paid tier
+We bought a new account
+We successfully paid
+Our payment was processed
+I sent payment on Monday
+My team bought a yearly subscription
+I paid by credit card
+We just paid for that project
+The payment cleared this morning
+Our finance team has paid you
+I preordered and paid upfront
+[Objection]
+I won't buy it
+We would never pay for this
+That is too expensive for me
+There is no budget for software
+We cannot afford this
+We wouldn't pay that much
+My boss rejected the purchase
+We cancelled because of cost
+The price is too high
+I can't justify the expense
+We are staying on the free version
+We decided against buying
+We won't switch
+I'm not interested
+We have zero budget
+No way would we pay
+That's out of our budget
+We can't justify the price
+I refuse to buy it
+It's far too much money
+Nobody will approve that cost
+There is no way we'd spend that
+Not worth the money
+We will pass at that price
+We don't want to pay for that
+We're not going to subscribe
+I'll stick to what I have
+The cost rules us out
+That is beyond what we can afford
+It's too pricey
+That is over our limit
+It's overpriced
+That subscription is unaffordable
+I'm not paying for this
+I can't afford this
+We can't spend more on tools
+Our budget is frozen
+Finance said no to this
+We won't spend a dime
+We'd never buy that
+Our team rejected this option
+We don't need it
+That is a deal breaker for us
+No thanks
+I have no interest in that offer
+I won't renew
+We have decided to cancel our plan
+The price puts us off
+My manager refused the budget
+We'll have to pass
+I would only use the free version
+I couldn't justify spending that much
+That price is a nonstarter
+We find that too costly
+We will not pay for it
+No room in our budget
+We would not consider paying for it
+That's a hard no for us
+It costs too much
+We would rather use the free plan
+It isn't worth the expense
+I don't see value at that price
+We cannot approve this price
+That price is way too steep
+[Interest]
+I would pay for this
+I might buy it
+I like that idea
+I would use it every week
+We are interested in learning more
+That sounds great
+Please send us a quote
+Can I try a demo
+Add me to your waitlist
+I like this
+This looks amazing
+We could buy it next year
+I would consider paying for that
+Keep me posted
+I'd pay if it worked well
+I plan to subscribe
+Can we test this
+I'd like a trial
+I would love to try that
+We are thinking about buying
+I could see us using that
+I'd sign up for this
+Please send pricing
+I love the concept
+That's cool
+I wish we had this
+I am keen to try it
+I'd buy it
+Can you give me a demo
+I'm really excited about this
+It sounds brilliant
+We'd be happy to pay
+I could use something like that
+This is a good idea
+Can you send an invoice
+I would like to get early access
+This seems useful for our team
+We're planning to sign up
+Sign me up
+We want to try the beta
+I love this product
+I joined the waitlist
+If you include integrations I'd subscribe
+This would save me time
+I'd be willing to pay that
+I am impressed
+I would definitely purchase that
+We might pay per seat
+We are looking to buy it
+We would pay monthly
+I'm interested in a pilot
+Can I get a trial
+We'll buy when the feature ships
+I really want this
+We hope to subscribe
+We intend to pay
+Please invite us to the beta
+I requested a demo
+Send me a proposal
+It looks promising
+I want to book a demo
+Can I sign up now
+We'd like to start a pilot
+That's fantastic
+[Unclear]
+We use spreadsheets for this
+We spend hours on it
+The team is remote
+I manage operations
+It takes a long time
+We have five designers
+I use this every day
+I already have a tool
+I do this manually
+My colleague manages that
+The client sent a new request
+We use email for approvals
+We talked about it yesterday
+We haven't made a decision
+I am unsure
+I don't know
+It depends
+There is a meeting in June
+My team works from home
+No comment
+We are reviewing our process
+We have a budget meeting
+We have not paid yet
+I haven't bought anything
+The payment failed
+We use a free trial
+We did not make a payment
+The card was declined
+They sent me an invoice
+I didn't pay for that
+We have been refunded
+I don't handle the billing
+Not sure if we paid
+We discussed this with finance
+I need to check
+I have a question about it
+We have several users
+I spoke to my boss
+It is a difficult problem
+Tomorrow is the deadline
+We currently use another product
+Our team is evaluating options
+The payment is still pending
+I use a free account
+We don't pay at the moment
+The software is installed
+There is a purchase order on file
+They gave us a discount
+They offered a trial
+We used to have an account
+I have no idea
+I can't say
+Our designer spends an hour on this
+We usually handle this in house
+Our customer asked for support
+That happened a year ago
+We have two people on the team
+I'm waiting for a reply
+We never received an invoice
+We have to ask the owner
+We have to check the price
+Our budget is set next month
+We already went through onboarding
+We only have the basic version
